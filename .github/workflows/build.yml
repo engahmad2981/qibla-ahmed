@@ -16,6 +16,10 @@ jobs:
         with:
           gradle-version: '8.13'
       - run: unzip -o Qibla.zip
+      - name: Download Cairo font
+        run: |
+          mkdir -p Qibla/app/src/main/assets
+          curl -fL -o Qibla/app/src/main/assets/cairo.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf"
       - run: gradle -p Qibla assembleDebug
       - uses: actions/upload-artifact@v4
         with:
